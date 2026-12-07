@@ -38,9 +38,18 @@ class VoiceUITests(unittest.TestCase):
                 Checkbox=function(label,value) if clicked(label) then value[1]=not value[1]; return true end; return false end
             } end
         ''')
-        module = self.lua.execute((Path(__file__).resolve().parents[1] / 'legacy/kokoro/addon/voice_ui.lua').read_text())
+        self.lua.execute("""
+            package.preload.voice_theme=function() return {push=function() return 0,0 end,pop=function() end,heading=function() end,appearance=function() end} end
+            local imgui=require('imgui')
+            imgui.GetCursorPos=function() return 18,16 end
+            imgui.SetCursorPos=function() end
+            imgui.GetWindowWidth=function() return 840 end
+            imgui.CollapsingHeader=function() return true end
+        """)
+        module = self.lua.execute((Path(__file__).resolve().parents[1] / 'addon/XISpeaks/voice_ui.lua').read_text())
         self.lua.globals().ui = module.new(self.lua.eval('function(wire) table.insert(sent,wire) end'),
                                           self.lua.eval('function() return now end'), 'test')
+        self.lua.execute("ui.visible=false;ui.minimized=false;ui.voice_loaded=true;ui.voices={'af_heart','am_michael'}")
         self.npc = dict(key='halver', name='Halver', voice='am_michael', auto_voice='am_michael',
                         preference='unknown', source='automatic', muted=False, last_seen=1)
 
@@ -66,16 +75,6 @@ class VoiceUITests(unittest.TestCase):
         self.lua.execute("ui.search='Halver'; ui.filter='unreviewed'; ui.page=3; clicks['Recent NPCs']=true; ui:draw(); ui:tick()")
         self.assertEqual(self.last_request()[1], dict(action='list', search='', filter='recent', page=0))
 
-    def test_contribution_preview_requires_explicit_open(self):
-        self.load_list()
-        self.lua.execute("clicks['Contribute voices']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1],dict(action='contribution_prepare'))
-        self.respond(dict(contribution=dict(token='test-token',count=2,manual=1,approvals=1,attachment=True,filename='voices.json')))
-        self.lua.execute("clicks['Open GitHub submission']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1],dict(action='contribution_open',token='test-token'))
-        self.respond(dict(contribution_message='GitHub opened.'))
-        self.lua.execute("clicks['Close contribution summary']=true; ui:draw()")
-        self.assertIsNone(self.lua.globals().ui.contribution)
 
     def test_old_companion_backoff_and_automatic_recovery(self):
         self.lua.execute('ui:tick()')
@@ -89,6 +88,7 @@ class VoiceUITests(unittest.TestCase):
 
     def test_review_toggle_and_approve_payload(self):
         self.load_list()
+        self.lua.execute("ui.tab='Audio settings'")
         self.lua.execute("clicks['Review unapproved voices']=true; ui:draw()")
         self.assertEqual(self.last_request()[1], dict(action='review_toggle', enabled=True))
         self.respond(dict(review_enabled=True, review=dict(self.npc, fingerprint='abc'), review_count=1))
@@ -118,7 +118,7 @@ class VoiceUITests(unittest.TestCase):
         self.lua.execute('''
             clicks['Halver  |  am_michael  |  automatic###npc-halver']=true
             ui:draw(); assert(depth==0)
-            clicks['af_heart (US, feminine)']=true; ui:draw()
+            clicks['af_heart (US/Canada, feminine)']=true; ui:draw()
             clicks['Save override']=true; ui:draw(); assert(depth==0)
             assert(ui.selected.voice=='am_michael')
         ''')
@@ -131,7 +131,7 @@ class VoiceUITests(unittest.TestCase):
     def test_preview_and_preference_and_mute_controls(self):
         self.load_list()
         self.lua.execute("clicks['Halver  |  am_michael  |  automatic###npc-halver']=true; ui:draw(); clicks['Preview voice']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1], dict(action='preview', voice='am_michael',speed=1,pitch=0))
+        self.assertEqual(self.last_request()[1], dict(action='preview', voice='am_michael',speed=1,pitch=0,effect='inherit',zone=0))
         self.respond(dict(message='Preview queued'))
         self.lua.execute("clicks['Feminine voices']=true; ui:draw()")
         self.assertEqual(self.last_request()[1]['value'], 'feminine')
@@ -166,23 +166,17 @@ class VoiceUITests(unittest.TestCase):
         self.assertEqual(self.lua.globals().ui.draft_speed, 100)
         self.assertEqual(self.lua.globals().ui.draft_pitch, 0)
         self.lua.execute("clicks['Preview voice']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1], dict(action='preview', voice='am_michael', speed=1, pitch=0, presets=dict(goblin=True)))
+        self.assertEqual(self.last_request()[1], dict(action='preview', voice='am_michael', speed=1, pitch=0, presets=dict(goblin=True),effect='inherit',zone=0))
 
     def test_elvaan_toggle_sends_saved_preset(self):
         self.load_list()
         self.lua.execute("ui.selected=ui.rows[1]; clicks['Elvaan']=true; ui:draw()")
         self.assertEqual(self.last_request()[1],dict(action='edit',key='halver',edit='preset',value=dict(name='elvaan',enabled=True)))
 
-    def test_blend_controls_preview_and_disable(self):
-        self.load_list()
-        self.lua.execute("ui.selected=ui.rows[1]; ui.draft='0.70*am_michael + 0.30*am_fenrir'; clicks['Preview voice']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1]['voice'],'0.70*am_michael + 0.30*am_fenrir')
-        self.respond(dict(message='Preview queued'))
-        self.lua.execute("clicks['Blend two voices']=true; clicks['Save override']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1]['value']['voice'],'am_michael')
 
     def test_pitch_engine_selection_saves_with_globals(self):
         self.load_list()
+        self.lua.execute("ui.tab='Audio settings'")
         self.lua.execute("clicks['Librosa - Faster']=true; ui:draw(); clicks['Apply global audio']=true; ui:draw()")
         self.assertEqual(self.last_request()[1]['pitch_engine'], 'librosa')
         self.respond({'globals':dict(speed=1,volume=1,pitch_engine='librosa')})
@@ -191,12 +185,13 @@ class VoiceUITests(unittest.TestCase):
 
     def test_global_audio_and_tuned_preview(self):
         self.load_list()
+        self.lua.execute("ui.tab='Audio settings'")
         self.lua.execute("ui.global_speed=120; ui.global_volume=180; ui.global_dirty=true; clicks['Apply global audio']=true; ui:draw()")
         self.assertEqual(self.last_request()[1],dict(action='globals',speed=1.2,volume=1.8,pitch_engine='rubberband'))
         self.respond({'globals':dict(speed=1.2,volume=1.8)})
         self.assertFalse(self.lua.globals().ui.global_dirty)
-        self.lua.execute("ui.selected=ui.rows[1]; ui.draft_speed=105; next_pitch=-.5; clicks['Preview voice']=true; ui:draw()")
-        self.assertEqual(self.last_request()[1],dict(action='preview',voice='am_michael',speed=1.05,pitch=-.5))
+        self.lua.execute("ui.tab='NPC voices';ui.selected=ui.rows[1]; ui.draft_speed=105; ui.draft_pitch=-5; clicks['Preview voice']=true; ui:draw()")
+        self.assertEqual(self.last_request()[1],dict(action='preview',voice='am_michael',speed=1.05,pitch=-.5,effect='inherit',zone=0))
 
 
 if __name__ == '__main__':

@@ -37,3 +37,18 @@ class ReleaseOverrideTests(unittest.TestCase):
             finally:
                 live.close()
                 seed.close()
+
+    def test_schema_two_preserves_approved_voice_volume_and_type_tuning(self):
+        db=Registry(':memory:',DEFAULTS)
+        try:
+            from registry import PRESETS
+            from release_overrides import FIELDS
+            db.encounter('Halver')
+            row=db.db.execute("SELECT * FROM npcs WHERE key='halver'").fetchone()
+            item=dict(name='Halver',**{k:row[k] for k in FIELDS},auto_voice='am_michael',volume=.75,effect='cave')
+            apply_overrides(db,dict(schema=2,npcs=[item],type_tuning={'galka':[.9,-1.0]}))
+            self.assertEqual(db.npc_volume('halver'),.75)
+            self.assertEqual(db.npc_effect('halver'),'cave')
+            self.assertEqual(db.preset_settings()['galka'],[.9,-1.0])
+            self.assertEqual(db.db.execute("SELECT auto_voice FROM npcs WHERE key='halver'").fetchone()[0],'am_michael')
+        finally:db.close()

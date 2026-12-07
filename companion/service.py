@@ -1,4 +1,4 @@
-"""Local UDP ingress stays responsive while a single worker owns Kokoro."""
+"""Local UDP ingress stays responsive while a single worker owns playback."""
 import argparse
 from collections import deque
 import json
@@ -20,60 +20,7 @@ LOG = logging.getLogger('XISpeaks')
 def speech_text(text):
     """Normalize short hums and double-dash pauses for playback only."""
     text = re.sub(r'\bhm\b', lambda match: match[0][0] + 'mmmm', text, flags=re.IGNORECASE)
-    return re.sub(r'\s*--+\s*', ' [xis_dash] ', text)
-
-
-class KokoroBackend:
-    def __init__(self, config):
-        from RealtimeTTS import KokoroEngine, TextToAudioStream
-        from audio_effects import EffectsQueue, warm_pitch
-        warm_pitch()
-        self.engine = KokoroEngine(voice=config['voice'], default_speed=config['speed'])
-        # The pinned engine emits complete generated chunks as mono int16 PCM.
-        # Processing before queue insertion also affects previews and WAV output.
-        self.effects = EffectsQueue()
-        self.engine.queue = self.effects
-        from stutters import install
-        install(self.engine, self.effects)
-        self.stream = TextToAudioStream(self.engine, output_device_index=config.get('output_device_index'))
-        self.stream.add_pause('xis_dash', 0.18)
-
-    def configure(self, speed, pitch, volume, pitch_engine='rubberband'):
-        self.engine.set_speed(speed)
-        self.effects.pitch, self.effects.volume = pitch, volume
-        self.effects.pitch_engine = pitch_engine
-        self.effects.error = None
-
-    def speak(self, dialogue, voice, cancelled):
-        self.effects.cancelled = cancelled
-        self.engine.set_voice(voice)
-        if cancelled():
-            return
-        # Dialogue is already available: preserve sentence context for prosody
-        # instead of yielding early fragments at commas to minimize latency.
-        self.stream.feed(speech_text(dialogue.text)).play_async(
-            fast_sentence_fragment=False,
-            fast_sentence_fragment_allsentences=False,
-            fast_sentence_fragment_allsentences_multiple=False,
-            force_first_fragment_after_words=100000,
-            # Keep even one-word questions/exclamations separate. Otherwise the
-            # default 10-character minimum merges "Lion? Lion!?" into one call.
-            minimum_sentence_length=1,
-            sentence_silence_duration=0.3,
-        )
-        while self.stream.is_playing():
-            if cancelled():
-                self.stream.stop()
-                return
-            time.sleep(0.03)
-        if getattr(self.stream, 'error_flag', False):
-            raise RuntimeError('RealtimeTTS reported a playback/synthesis failure; see its console log')
-        if self.effects.error:
-            raise RuntimeError('Audio processing failed') from self.effects.error
-
-    def close(self):
-        self.stream.stop()
-        self.engine.shutdown()
+    return re.sub(r'\s*--+\s*', ', ', text)
 
 
 class DryBackend:
@@ -104,7 +51,7 @@ def load_config(path):
             raise ValueError('Config must be an object containing only documented keys')
         config.update(data)
     if not isinstance(config['voice'], str) or not config['voice'].strip():
-        raise ValueError('voice must be a non-empty Kokoro voice name')
+        raise ValueError('voice must be a non-empty voice ID')
     if not isinstance(config['voices'], dict) or not all(
         isinstance(k, str) and isinstance(v, str) and v.strip() for k, v in config['voices'].items()
     ):
@@ -126,10 +73,13 @@ def load_config(path):
 
 
 class SpeechQueue:
-    def __init__(self, config, backend_factory=KokoroBackend, registry=None):
+    def __init__(self, config, backend_factory=None, registry=None):
         self.config = config
         self.registry = registry
         self.last_error = ''
+        if backend_factory is None:
+            from pocket_backend import PocketBackend
+            backend_factory=PocketBackend
         self.factory = backend_factory
         self.condition = threading.Condition()
         self.pending = deque()
@@ -154,6 +104,14 @@ class SpeechQueue:
             self.pending.append((self.generation, now, dialogue, voice_override))
             self.condition.notify()
             return True
+
+    def skip(self):
+        """Cancel only the active generation, preserving waiting lines and order."""
+        with self.condition:
+            self.generation += 1
+            self.pending = deque((self.generation, received, dialogue, voice)
+                                 for _, received, dialogue, voice in self.pending)
+            self.condition.notify_all()
 
     def stop(self):
         with self.condition:
@@ -238,12 +196,13 @@ class SpeechQueue:
 
 
 class Server:
-    def __init__(self, speech, port, registry=None):
+    def __init__(self, speech, port, registry=None, listener=None):
         self.speech = speech
         self.registry = registry
-        self.socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.socket = listener if listener is not None else socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         # Do not enable address reuse: two companions must not share the port.
-        self.socket.bind(('127.0.0.1', port))
+        if listener is None:
+            self.socket.bind(('127.0.0.1', port))
         self.socket.settimeout(0.2)
         self.seen = {}
         self.ui_replies = {}
@@ -271,18 +230,7 @@ class Server:
                 raise ValueError('NPC registry is unavailable')
             action = request.get('action')
             if action in ('contribution_prepare','contribution_open','contribution_folder'):
-                if not getattr(self.registry, 'contributions_enabled', True):
-                    raise ValueError('Piper experimental profiles cannot be submitted to the Kokoro catalog')
-                if self.contributions is None:
-                    from contributions import Contributions
-                    baseline = resource_root() / 'seed.sqlite3'
-                    if not baseline.is_file() and not getattr(__import__('sys'), 'frozen', False):
-                        baseline = app_root() / 'build/assets/seed.sqlite3'
-                    self.contributions = Contributions(self.registry, app_root() / 'contributions', baseline)
-                if action == 'contribution_prepare':
-                    result = dict(contribution=self.contributions.prepare())
-                else:
-                    result = dict(contribution_message=self.contributions.open(request.get('token'), action=='contribution_folder'))
+                raise ValueError('Voice submissions are not available for Pocket yet')
             elif action == 'list':
                 result = self.registry.page(request.get('search', ''), request.get('filter', 'all'), request.get('page', 0))
                 result['voices'] = [] if not getattr(self.registry,'contributions_enabled',True) else VOICES
@@ -376,7 +324,9 @@ class Server:
         if len(self.seen) >= 2048:
             self.seen.clear()
         self.seen[key] = now
-        if frame.command == 'stop':
+        if frame.command == 'skip':
+            self.speech.skip()
+        elif frame.command == 'stop':
             self.speech.stop()
             if self.registry:
                 self.registry.clear_reviews()
@@ -412,39 +362,6 @@ class Server:
         self.socket.close()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=49152)
-    parser.add_argument('--config', type=Path, default=app_root() / 'config.json')
-    parser.add_argument('--dry-run', action='store_true', help='Print captured dialogue without loading a model')
-    parser.add_argument('--registry', type=Path, help='NPC database path; default beside config.json')
-    args = parser.parse_args()
-    if not 1024 <= args.port <= 65535:
-        parser.error('port must be 1024..65535')
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s')
-    try:
-        config = load_config(args.config)
-    except (ValueError, OSError) as exc:
-        parser.error(str(exc))
-    database = args.registry or args.config.with_name('npcs.sqlite3')
-    seed = resource_root() / 'seed.sqlite3'
-    if seed.is_file():
-        initialize_database(database, seed)
-    registry = Registry(database, config)
-    speech = SpeechQueue(config, DryBackend if args.dry_run else KokoroBackend, registry)
-    server = None
-    try:
-        server = Server(speech, args.port, registry)
-        server.run(threading.Event())
-    except KeyboardInterrupt:
-        LOG.info('Stopping')
-    finally:
-        if server:
-            server.close()
-        speech.close()
-        if not speech.worker.is_alive():
-            registry.close()
-
-
 if __name__ == '__main__':
+    from pocket_service import main
     main()

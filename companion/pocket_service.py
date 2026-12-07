@@ -22,9 +22,9 @@ def create_registry(config,path):
     if not db.db.execute("SELECT 1 FROM metadata WHERE key='pocket_seed_v1'").fetchone():
         import_catalog(db,json.loads((ROOT/'data/npc_associations.json').read_text()))
         corrections=json.loads((ROOT/'data/release_npc_overrides.json').read_text())
-        apply_overrides(db,corrections)
-        from piper_service import migrate_pacing_and_moogles
+        from npc_migrations import migrate_pacing_and_moogles
         migrate_pacing_and_moogles(db,path)
+        apply_overrides(db,corrections)
         with db.db:
             db.db.execute("INSERT INTO metadata VALUES ('pocket_seed_v1','1')")
         db.set_globals(1,1,'rubberband')
@@ -72,6 +72,17 @@ def main():
     parser.add_argument('--dry-run',action='store_true')
     args=parser.parse_args()
     if not 1024<=args.port<=65535:parser.error('Invalid port')
+    logging.basicConfig(level=logging.INFO,format='%(asctime)s %(levelname)s %(message)s')
+    from companion_instance import reserve_listener
+    try:
+        listener=reserve_listener(args.port)
+    except RuntimeError as error:
+        raise SystemExit(str(error)) from None
+    with listener:
+        run(args,listener)
+
+
+def run(args,listener):
     path=VOICES/'catalog.json'
     catalog=pocket_catalog.load(path)
     registry.VOICES[:]=sorted(catalog)
@@ -86,7 +97,7 @@ def main():
     speech=service.SpeechQueue(config,service.DryBackend if args.dry_run else PocketBackend,db)
     server=None
     try:
-        server=service.Server(speech,args.port,db)
+        server=service.Server(speech,args.port,db,listener=listener)
         server.catalog_reload=CatalogReload(path,config,db)
         server.run(threading.Event())
     except KeyboardInterrupt:pass

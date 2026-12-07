@@ -1,0 +1,1825 @@
+{
+  "schema": 1,
+  "notes": "Starter casting reference, not an exhaustive cutscene index. Contains spoilers. Directions are editorial suggestions; names/aliases are not auto-merged. Samples are user-provided or short attributed transcript excerpts, not DAT extraction.",
+  "npcs": {
+    "halver": {
+      "name": "Halver",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Royal court official.",
+      "direction": "Formal, clipped, patiently authoritative.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Halver"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_la_theine",
+        "aht_urhgan_whitegate",
+        "chateau_doraguille",
+        "northern_san_doria",
+        "southern_san_doria"
+      ],
+      "samples": [
+        {
+          "text": "What do you want? Do you have something else to report? You are within the walls of Chateau d'Oraguille, home of royalty. Conduct yourself accordingly.",
+          "source": "User-supplied Halver recording transcript",
+          "kind": "User-verified game dialogue"
+        },
+        {
+          "text": "I believe it will take some time for us to reach a decision. Your time will come in due course, my friend. Until then, be well.",
+          "source": "User-supplied game chat log",
+          "kind": "User-verified game dialogue"
+        }
+      ]
+    },
+    "trion": {
+      "name": "Trion",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "San d'Orian prince.",
+      "direction": "Direct, martial confidence.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Trion"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_uleguerand",
+        "bostaunieux_oubliette",
+        "chateau_doraguille",
+        "feiyin",
+        "ghelsba_outpost",
+        "heavens_tower",
+        "king_ranperres_tomb",
+        "metalworks",
+        "northern_san_doria",
+        "nyzul_isle",
+        "port_san_doria",
+        "qubia_arena",
+        "reisenjima",
+        "rulude_gardens",
+        "southern_san_doria",
+        "upper_jeuno"
+      ],
+      "samples": [
+        {
+          "text": "There are people we must defend, and an enemy we must defeat.",
+          "source": "https://ffxiclopedia.fandom.com/wiki/The_Ruins_of_Fei%27Yin/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "pieuje": {
+      "name": "Pieuje",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "San d'Orian prince.",
+      "direction": "Measured, diplomatic delivery.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Pieuje"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "chateau_doraguille",
+        "chocobo_circuit",
+        "feiyin",
+        "king_ranperres_tomb",
+        "northern_san_doria",
+        "port_san_doria",
+        "qubia_arena",
+        "rulude_gardens",
+        "southern_san_doria"
+      ],
+      "samples": [
+        {
+          "text": "Yes. I have an idea.",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "curilla": {
+      "name": "Curilla",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "San d'Orian general.",
+      "direction": "Clear, disciplined command.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Curilla"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_la_theine",
+        "chateau_doraguille",
+        "feiyin",
+        "king_ranperres_tomb",
+        "northern_san_doria",
+        "nyzul_isle",
+        "reisenjima",
+        "southern_san_doria"
+      ],
+      "samples": [
+        {
+          "text": "A letter, Your Highness?",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "rahal": {
+      "name": "Rahal",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Royal knight.",
+      "direction": "Steady, experienced delivery.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Rahal"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_vunkerl",
+        "batallia_downs",
+        "batallia_downs_s",
+        "chateau_doraguille",
+        "feiyin",
+        "garlaige_citadel_s",
+        "ghelsba_outpost",
+        "heavens_tower",
+        "jugner_forest_s",
+        "king_ranperres_tomb",
+        "meriphataud_mountains",
+        "metalworks",
+        "northern_san_doria",
+        "port_san_doria",
+        "rulude_gardens",
+        "southern_san_doria",
+        "southern_san_doria_s",
+        "temple_of_uggalepih",
+        "upper_jeuno",
+        "vunkerl_inlet_s",
+        "xarcabard_s",
+        "yughott_grotto"
+      ],
+      "samples": [
+        {
+          "text": "I suggest Travialce. He is well versed in the geography of the region.",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Aht_Urhgan_Mission_5%3A_Confessions_of_Royalty/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "claidie": {
+      "name": "Claidie",
+      "story": "San d'Oria",
+      "race": "Elvaan",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Royal princess.",
+      "direction": "Warmth with courtly diction.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Claidie"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "chateau_doraguille",
+        "king_ranperres_tomb",
+        "northern_san_doria",
+        "port_san_doria",
+        "southern_san_doria"
+      ],
+      "samples": []
+    },
+    "destin": {
+      "name": "Destin",
+      "story": "San d'Oria",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "San d'Orian monarch.",
+      "direction": "Older, restrained authority.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Destin"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "chateau_doraguille",
+        "king_ranperres_tomb",
+        "monastic_cavern",
+        "northern_san_doria",
+        "rulude_gardens",
+        "southern_san_doria",
+        "southern_san_doria_s"
+      ],
+      "samples": []
+    },
+    "volker": {
+      "name": "Volker",
+      "story": "Bastok",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Mythril Musketeer captain.",
+      "direction": "Practical military authority.",
+      "aliases": [],
+      "sources": [
+        "https://www.playonline.com/ff11us/guide/development/vt2/04/re11_2.html",
+        "https://ffxiclopedia.fandom.com/wiki/Volker"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_altepa",
+        "aht_urhgan_whitegate",
+        "bastok_markets",
+        "bastok_markets_s",
+        "bastok_mines",
+        "castle_zvahl_baileys_s",
+        "castle_zvahl_keep_s",
+        "grauberg_s",
+        "heavens_tower",
+        "leafallia",
+        "metalworks",
+        "north_gustaberg_s",
+        "northern_san_doria",
+        "nyzul_isle",
+        "pashhow_marshlands_s",
+        "qufim_island",
+        "reisenjima",
+        "ruhotz_silvermines",
+        "rulude_gardens",
+        "stellar_fulcrum",
+        "the_eldieme_necropolis_s",
+        "throne_room",
+        "throne_room_s",
+        "upper_jeuno",
+        "vunkerl_inlet_s"
+      ],
+      "samples": []
+    },
+    "ayame": {
+      "name": "Ayame",
+      "story": "Bastok",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Samurai and Mythril Musketeer.",
+      "direction": "Precise, composed resolve.",
+      "aliases": [],
+      "sources": [
+        "https://www.playonline.com/ff11us/guide/development/vt2/04/re11_2.html",
+        "https://ffxiclopedia.fandom.com/wiki/Ayame"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_konschtat",
+        "aht_urhgan_whitegate",
+        "beadeaux",
+        "escha_ruaun",
+        "heavens_tower",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "metalworks",
+        "norg",
+        "northern_san_doria",
+        "nyzul_isle",
+        "pashhow_marshlands",
+        "port_bastok",
+        "rabao",
+        "rulude_gardens",
+        "tahrongi_canyon",
+        "throne_room",
+        "upper_jeuno",
+        "waughroon_shrine",
+        "zeruhn_mines"
+      ],
+      "samples": []
+    },
+    "naji": {
+      "name": "Naji",
+      "story": "Bastok",
+      "race": "Hume",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Mythril Musketeer.",
+      "direction": "Conversational, energetic.",
+      "aliases": [],
+      "sources": [
+        "https://www.playonline.com/ff11us/guide/development/vt2/04/re11_2.html",
+        "https://ffxiclopedia.fandom.com/wiki/Naji"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_konschtat",
+        "aht_urhgan_whitegate",
+        "beadeaux",
+        "escha_ruaun",
+        "konschtat_highlands",
+        "korroloka_tunnel",
+        "la_theine_plateau",
+        "metalworks",
+        "pashhow_marshlands",
+        "qufim_island",
+        "rulude_gardens",
+        "tahrongi_canyon",
+        "throne_room",
+        "wajaom_woodlands",
+        "zeruhn_mines"
+      ],
+      "samples": []
+    },
+    "iron eater": {
+      "name": "Iron Eater",
+      "story": "Bastok",
+      "race": "Galka",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "galka"
+      ],
+      "description": "Mythril Musketeer.",
+      "direction": "Grounded and deliberate.",
+      "aliases": [],
+      "sources": [
+        "https://www.playonline.com/ff11us/guide/development/vt2/04/re11_2.html",
+        "https://ffxiclopedia.fandom.com/wiki/Iron_Eater"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_misareaux",
+        "aht_urhgan_whitegate",
+        "bastok_markets_s",
+        "bastok_mines",
+        "metalworks",
+        "qufim_island",
+        "rabao",
+        "throne_room",
+        "zeruhn_mines"
+      ],
+      "samples": []
+    },
+    "cid": {
+      "name": "Cid",
+      "story": "Bastok",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Bastokan engineer.",
+      "direction": "Warm, enthusiastic, practical.",
+      "aliases": [],
+      "sources": [
+        "https://www.playonline.com/ff11us/guide/development/vt2/04/re11_2.html",
+        "https://ffxiclopedia.fandom.com/wiki/Cid"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "escha_ruaun",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "metalworks",
+        "port_bastok",
+        "sealions_den",
+        "tahrongi_canyon"
+      ],
+      "samples": []
+    },
+    "cornelia": {
+      "name": "Cornelia",
+      "story": "Bastok",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "President's daughter.",
+      "direction": "Earnest and approachable.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Cornelia"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_grauberg",
+        "bastok_markets",
+        "bastok_mines",
+        "beaucedine_glacier",
+        "buburimu_peninsula",
+        "metalworks",
+        "norg",
+        "nyzul_isle",
+        "port_bastok",
+        "qufim_island",
+        "qulun_dome",
+        "rulude_gardens",
+        "southern_san_doria",
+        "tavnazian_safehold",
+        "throne_room",
+        "valkurm_dunes",
+        "windurst_walls",
+        "xarcabard",
+        "zeruhn_mines"
+      ],
+      "samples": []
+    },
+    "karst": {
+      "name": "Karst",
+      "story": "Bastok",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Bastokan president.",
+      "direction": "Firm political authority.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Karst"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "metalworks"
+      ],
+      "samples": []
+    },
+    "gumbah": {
+      "name": "Gumbah",
+      "story": "Bastok",
+      "race": "Galka",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "galka"
+      ],
+      "description": "Galka Talekeeper.",
+      "direction": "Youthful appearance; avoid equating appearance with wisdom.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Gumbah"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "bastok_markets_s",
+        "bastok_mines",
+        "grauberg_s",
+        "metalworks",
+        "north_gustaberg_s",
+        "quicksand_caves",
+        "rabao",
+        "zeruhn_mines"
+      ],
+      "samples": []
+    },
+    "raogrimm": {
+      "name": "Raogrimm",
+      "story": "Bastok",
+      "race": "Galka",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "galka"
+      ],
+      "description": "Former Galka Talekeeper.",
+      "direction": "Reflective; contrast with Shadow Lord.",
+      "aliases": [
+        "Shadow Lord"
+      ],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Raogrimm"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "bastok_mines",
+        "beaucedine_glacier",
+        "buburimu_peninsula",
+        "metalworks",
+        "norg",
+        "port_bastok",
+        "qufim_island",
+        "qulun_dome",
+        "rulude_gardens",
+        "southern_san_doria",
+        "tavnazian_safehold",
+        "throne_room",
+        "valkurm_dunes",
+        "windurst_walls",
+        "xarcabard"
+      ],
+      "samples": [],
+      "identity_note": "Related identity: Shadow Lord. Separate spoken names remain separate assignments."
+    },
+    "zeid": {
+      "name": "Zeid",
+      "story": "Bastok",
+      "race": "Galka",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "galka"
+      ],
+      "description": "Galka dark knight.",
+      "direction": "Reserved, weary, quietly intimidating.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Zeid"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_grauberg",
+        "bastok_markets",
+        "bastok_markets_s",
+        "bastok_mines",
+        "beadeaux",
+        "beadeaux_s",
+        "beaucedine_glacier_s",
+        "castle_zvahl_baileys_s",
+        "castle_zvahl_keep_s",
+        "chamber_of_oracles",
+        "empyreal_paradox",
+        "escha_zitah",
+        "feiyin",
+        "gusgen_mines",
+        "hall_of_the_gods",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "leafallia",
+        "lower_delkfutts_tower",
+        "metalworks",
+        "middle_delkfutts_tower",
+        "norg",
+        "north_gustaberg_s",
+        "northern_san_doria",
+        "nyzul_isle",
+        "ordelles_caves",
+        "pashhow_marshlands_s",
+        "port_bastok",
+        "port_san_doria",
+        "port_windurst",
+        "qubia_arena",
+        "quicksand_caves",
+        "reisenjima",
+        "ruaun_gardens",
+        "sea_serpent_grotto",
+        "southern_san_doria",
+        "stellar_fulcrum",
+        "tahrongi_canyon",
+        "the_celestial_nexus",
+        "the_eldieme_necropolis_s",
+        "throne_room",
+        "throne_room_s",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_woods",
+        "xarcabard_s",
+        "yuhtunga_jungle",
+        "zeruhn_mines"
+      ],
+      "samples": [
+        {
+          "text": "Its layout and features resemble Zi'Tah, of that there can be no doubt. Yet the magic and warmth are gone, like we are in a different world entirely.",
+          "source": "User-supplied Zeid audition dialogue",
+          "kind": "User-verified game dialogue"
+        }
+      ]
+    },
+    "shantotto": {
+      "name": "Shantotto",
+      "story": "Windurst",
+      "race": "Tarutaru",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Retired Orastery leader and powerful black mage.",
+      "direction": "Precise diction, self-assurance; test rhyming lines.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Shantotto"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "chocobo_circuit",
+        "east_sarutabaruta",
+        "full_moon_fountain",
+        "heavens_tower",
+        "inner_horutoto_ruins",
+        "metalworks",
+        "northern_san_doria",
+        "nyzul_isle",
+        "port_windurst",
+        "qufim_island",
+        "reisenjima",
+        "romaeve",
+        "rulude_gardens",
+        "sacrificial_chamber",
+        "sauromugue_champaign_s",
+        "southern_san_doria_s",
+        "upper_jeuno",
+        "west_sarutabaruta",
+        "west_sarutabaruta_s",
+        "windurst_walls",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "ajido-marujido": {
+      "name": "Ajido-Marujido",
+      "story": "Windurst",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Windurst Orastery minister.",
+      "direction": "Impatient intellectual energy.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Ajido-Marujido"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_altepa",
+        "altar_room",
+        "castle_oztroja",
+        "fort_karugo_narugo_s",
+        "full_moon_fountain",
+        "heavens_tower",
+        "inner_horutoto_ruins",
+        "metalworks",
+        "northern_san_doria",
+        "nyzul_isle",
+        "outer_horutoto_ruins",
+        "port_windurst",
+        "reisenjima",
+        "rulude_gardens",
+        "upper_jeuno",
+        "west_sarutabaruta_s",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_waters_s",
+        "windurst_woods"
+      ],
+      "samples": [
+        {
+          "text": "Great galloping gigas, I just can't get away from you...",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "apururu": {
+      "name": "Apururu",
+      "story": "Windurst",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Windurst Manustery minister.",
+      "direction": "Gentle, concerned but capable.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Apururu"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_tahrongi",
+        "full_moon_fountain",
+        "heavens_tower",
+        "inner_horutoto_ruins",
+        "port_windurst",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_woods"
+      ],
+      "samples": [
+        {
+          "text": "He's right here. Please come with me!",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "star sibyl": {
+      "name": "Star Sibyl",
+      "story": "Windurst",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Windurst's spiritual leader.",
+      "direction": "Serene and deliberate.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Star_Sibyl"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altar_room",
+        "full_moon_fountain",
+        "heavens_tower",
+        "reisenjima",
+        "rulude_gardens",
+        "southern_san_doria_s",
+        "toraimarai_canal",
+        "west_sarutabaruta_s",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_waters_s"
+      ],
+      "samples": [
+        {
+          "text": "Don't come any closer...!",
+          "source": "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+          "kind": "Speaker-labelled wiki transcript excerpt"
+        }
+      ]
+    },
+    "semih lafihna": {
+      "name": "Semih Lafihna",
+      "story": "Windurst",
+      "race": "Mithra",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "mithra"
+      ],
+      "description": "Sibyl Guard leader.",
+      "direction": "Watchful, disciplined command.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Doll_of_the_Dead/Plot_Details",
+        "https://ffxiclopedia.fandom.com/wiki/Semih_Lafihna"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "balgas_dais",
+        "full_moon_fountain",
+        "heavens_tower",
+        "jugner_forest",
+        "mhaura",
+        "outer_horutoto_ruins",
+        "port_windurst",
+        "reisenjima",
+        "windurst_walls",
+        "windurst_woods",
+        "xarcabard"
+      ],
+      "samples": []
+    },
+    "nanaa mihgo": {
+      "name": "Nanaa Mihgo",
+      "story": "Windurst",
+      "race": "Mithra",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "mithra"
+      ],
+      "description": "Mithran thief.",
+      "direction": "Playful confidence; avoid exaggerated caricature.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Nanaa_Mihgo"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_altepa",
+        "chamber_of_oracles",
+        "inner_horutoto_ruins",
+        "la_theine_plateau",
+        "lower_jeuno",
+        "port_windurst",
+        "windurst_walls",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "lion": {
+      "name": "Lion",
+      "story": "Rise of the Zilart",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Gilgamesh's adopted daughter and an adventuring ally.",
+      "direction": "Bright, determined and natural.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Lion"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altar_room",
+        "balgas_dais",
+        "bastok_markets",
+        "bastok_mines",
+        "empyreal_paradox",
+        "escha_zitah",
+        "feiyin",
+        "heavens_tower",
+        "horlais_peak",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "lower_delkfutts_tower",
+        "lower_jeuno",
+        "metalworks",
+        "monastic_cavern",
+        "norg",
+        "northern_san_doria",
+        "port_bastok",
+        "port_san_doria",
+        "port_windurst",
+        "qufim_island",
+        "qulun_dome",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "rulude_gardens",
+        "southern_san_doria",
+        "stellar_fulcrum",
+        "tahrongi_canyon",
+        "the_celestial_nexus",
+        "the_shrine_of_ruavitau",
+        "throne_room",
+        "waughroon_shrine",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "aldo": {
+      "name": "Aldo",
+      "story": "Rise of the Zilart",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Tenshodo leader.",
+      "direction": "Resourceful, streetwise confidence.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Aldo"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "empyreal_paradox",
+        "full_moon_fountain",
+        "gustav_tunnel",
+        "hall_of_the_gods",
+        "lower_delkfutts_tower",
+        "lower_jeuno",
+        "norg",
+        "nyzul_isle",
+        "qufim_island",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "romaeve",
+        "ruaun_gardens",
+        "rulude_gardens",
+        "sacrificial_chamber",
+        "stellar_fulcrum",
+        "the_celestial_nexus"
+      ],
+      "samples": []
+    },
+    "gilgamesh": {
+      "name": "Gilgamesh",
+      "story": "Rise of the Zilart",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Norg pirate leader.",
+      "direction": "Warm, robust, slightly rough.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Gilgamesh"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "mhaura",
+        "norg",
+        "nyzul_isle",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "selbina"
+      ],
+      "samples": []
+    },
+    "kam'lanaut": {
+      "name": "Kam'lanaut",
+      "story": "Rise of the Zilart",
+      "race": "Zilart",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Archduke of Jeuno.",
+      "direction": "Polished political authority.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Kam%27lanaut"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "batallia_downs_s",
+        "chamber_of_oracles",
+        "empyreal_paradox",
+        "metalworks",
+        "norg",
+        "rulude_gardens",
+        "sacrificial_chamber",
+        "sauromugue_champaign_s",
+        "southern_san_doria_s",
+        "stellar_fulcrum"
+      ],
+      "samples": []
+    },
+    "eald'narche": {
+      "name": "Eald'narche",
+      "story": "Rise of the Zilart",
+      "race": "Zilart",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Kam'lanaut's brother and political adviser.",
+      "direction": "Youthful appearance; controlled and unsettling.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Eald%27narche"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "chamber_of_oracles",
+        "empyreal_paradox",
+        "norg",
+        "rulude_gardens",
+        "sacrificial_chamber",
+        "spire_of_dem",
+        "spire_of_holla",
+        "spire_of_mea",
+        "stellar_fulcrum",
+        "the_celestial_nexus"
+      ],
+      "samples": []
+    },
+    "shadow lord": {
+      "name": "Shadow Lord",
+      "story": "Nation missions",
+      "race": "Transformed Galka",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "galka"
+      ],
+      "description": "Beastman war leader responsible for the Crystal War.",
+      "direction": "Demonic weight; prioritize intelligibility over extreme pitch.",
+      "aliases": [
+        "Raogrimm"
+      ],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Shadow_Lord"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "castle_zvahl_baileys_s",
+        "castle_zvahl_keep",
+        "empyreal_paradox",
+        "leafallia",
+        "norg",
+        "throne_room",
+        "throne_room_s",
+        "xarcabard",
+        "xarcabard_s"
+      ],
+      "samples": [],
+      "identity_note": "Related identity: Raogrimm. Separate spoken names remain separate assignments."
+    },
+    "prishe": {
+      "name": "Prishe",
+      "story": "Chains of Promathia",
+      "race": "Elvaan",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Tavnazian patrol leader.",
+      "direction": "Bold, lively and blunt; not automatically a child voice.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Prishe"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "abyssea_empyreal_paradox",
+        "altaieu",
+        "bearclaw_pinnacle",
+        "boneyard_gully",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lower_jeuno",
+        "lufaise_meadows",
+        "metalworks",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "norg",
+        "port_bastok",
+        "port_jeuno",
+        "psoxja",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "riverne_site_a01",
+        "riverne_site_b01",
+        "rulude_gardens",
+        "sacrarium",
+        "sealions_den",
+        "south_gustaberg",
+        "spire_of_dem",
+        "spire_of_holla",
+        "spire_of_mea",
+        "spire_of_vahzl",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "the_shrouded_maw",
+        "upper_jeuno",
+        "windurst_walls"
+      ],
+      "samples": []
+    },
+    "ulmia": {
+      "name": "Ulmia",
+      "story": "Chains of Promathia",
+      "race": "Elvaan",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Tavnazian singer and Prishe's friend.",
+      "direction": "Clear, lyrical and compassionate.",
+      "aliases": [],
+      "sources": [
+        "https://finalfantasy.fandom.com/wiki/Ulmia",
+        "https://ffxiclopedia.fandom.com/wiki/Ulmia"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "bearclaw_pinnacle",
+        "boneyard_gully",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lower_jeuno",
+        "lufaise_meadows",
+        "metalworks",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "northern_san_doria",
+        "nyzul_isle",
+        "port_bastok",
+        "port_jeuno",
+        "port_san_doria",
+        "promyvion_vahzl",
+        "psoxja",
+        "reisenjima",
+        "riverne_site_a01",
+        "riverne_site_b01",
+        "rulude_gardens",
+        "sacrarium",
+        "sealions_den",
+        "selbina",
+        "southern_san_doria",
+        "spire_of_vahzl",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "upper_jeuno",
+        "windurst_walls"
+      ],
+      "samples": []
+    },
+    "tenzen": {
+      "name": "Tenzen",
+      "story": "Chains of Promathia",
+      "race": "Hume",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Far Eastern samurai.",
+      "direction": "Respectful and deliberate.",
+      "aliases": [],
+      "sources": [
+        "https://ffx.sakura.ne.jp/ff11/npc.html",
+        "https://ffxiclopedia.fandom.com/wiki/Tenzen"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "altaieu",
+        "alzadaal_undersea_ruins",
+        "empyreal_paradox",
+        "escha_ruaun",
+        "grand_palace_of_huxzoi",
+        "hall_of_transference",
+        "la_theine_plateau",
+        "lower_delkfutts_tower",
+        "lufaise_meadows",
+        "metalworks",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "norg",
+        "nyzul_isle",
+        "port_bastok",
+        "port_jeuno",
+        "promyvion_vahzl",
+        "psoxja",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "rulude_gardens",
+        "sacrarium",
+        "sealions_den",
+        "spire_of_vahzl",
+        "tavnazian_safehold",
+        "temple_of_uggalepih",
+        "the_garden_of_ruhmet",
+        "the_shrouded_maw",
+        "upper_jeuno",
+        "windurst_walls"
+      ],
+      "samples": []
+    },
+    "selh'teus": {
+      "name": "Selh'teus",
+      "story": "Chains of Promathia",
+      "race": "Zilart",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Mysterious Zilart youth.",
+      "direction": "Quiet, otherworldly restraint.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Selh%27teus"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "bastok_markets",
+        "bastok_mines",
+        "empyreal_paradox",
+        "escha_ruaun",
+        "grand_palace_of_huxzoi",
+        "hall_of_transference",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "lower_delkfutts_tower",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "northern_san_doria",
+        "oldton_movalpolos",
+        "port_bastok",
+        "port_san_doria",
+        "port_windurst",
+        "promyvion_vahzl",
+        "psoxja",
+        "reisenjima_sanctorium",
+        "sealions_den",
+        "southern_san_doria",
+        "spire_of_dem",
+        "spire_of_holla",
+        "spire_of_mea",
+        "tahrongi_canyon",
+        "the_garden_of_ruhmet",
+        "the_shrouded_maw",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "louverance": {
+      "name": "Louverance",
+      "story": "Chains of Promathia",
+      "race": "Elvaan",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Elvaan knight.",
+      "direction": "Courtly, guarded delivery; identity ambiguity needs care.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Louverance"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "bearclaw_pinnacle",
+        "bibiki_bay",
+        "carpenters_landing",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lufaise_meadows",
+        "metalworks",
+        "mine_shaft_2716",
+        "oldton_movalpolos",
+        "port_bastok",
+        "promyvion_vahzl",
+        "psoxja",
+        "rulude_gardens",
+        "sealions_den",
+        "selbina",
+        "southern_san_doria",
+        "spire_of_vahzl",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "uleguerand_range",
+        "upper_jeuno",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "despachiaire": {
+      "name": "Despachiaire",
+      "story": "Chains of Promathia",
+      "race": "Elvaan",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Tavnazian elder.",
+      "direction": "Older, cautious and thoughtful.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Despachiaire"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "tavnazian_safehold"
+      ],
+      "samples": []
+    },
+    "cherukiki": {
+      "name": "Cherukiki",
+      "story": "Chains of Promathia",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Chebukki triplet.",
+      "direction": "Mischievous and quick; keep words clear.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Cherukiki"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "beaucedine_glacier",
+        "bibiki_bay",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lower_jeuno",
+        "lufaise_meadows",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "port_windurst",
+        "riverne_site_a01",
+        "rulude_gardens",
+        "sealions_den",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "windurst_walls",
+        "windurst_waters"
+      ],
+      "samples": []
+    },
+    "kukki-chebukki": {
+      "name": "Kukki-Chebukki",
+      "story": "Chains of Promathia",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Chebukki triplet.",
+      "direction": "Playful; distinguish from siblings.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Kukki-Chebukki"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "beaucedine_glacier",
+        "bibiki_bay",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lower_jeuno",
+        "lufaise_meadows",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "port_windurst",
+        "riverne_site_a01",
+        "rulude_gardens",
+        "sealions_den",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "windurst_walls",
+        "windurst_waters"
+      ],
+      "samples": []
+    },
+    "makki-chebukki": {
+      "name": "Makki-Chebukki",
+      "story": "Chains of Promathia",
+      "race": "Tarutaru",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [
+        "tarutaru"
+      ],
+      "description": "Chebukki triplet.",
+      "direction": "Playful; distinguish from siblings.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Makki-Chebukki"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "altaieu",
+        "beaucedine_glacier",
+        "bibiki_bay",
+        "empyreal_paradox",
+        "grand_palace_of_huxzoi",
+        "lower_jeuno",
+        "lufaise_meadows",
+        "mine_shaft_2716",
+        "misareaux_coast",
+        "monarch_linn",
+        "port_windurst",
+        "riverne_site_a01",
+        "rulude_gardens",
+        "sealions_den",
+        "tavnazian_safehold",
+        "the_garden_of_ruhmet",
+        "windurst_walls",
+        "windurst_waters"
+      ],
+      "samples": []
+    },
+    "aphmau": {
+      "name": "Aphmau",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Royal puppetmaster with two automaton companions.",
+      "direction": "Young, caring, increasingly resolute.",
+      "aliases": [
+        "Nashmeira"
+      ],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Aphmau"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "arrapago_reef",
+        "aydeewa_subterrane",
+        "caedarva_mire",
+        "jade_sepulcher",
+        "wajaom_woodlands"
+      ],
+      "samples": [],
+      "identity_note": "Related identity: Nashmeira. Separate spoken names remain separate assignments."
+    },
+    "nashmeira": {
+      "name": "Nashmeira",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Aht Urhgan empress.",
+      "direction": "Consider matching Aphmau; identities are not automatically linked.",
+      "aliases": [
+        "Aphmau"
+      ],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Nashmeira"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "aydeewa_subterrane",
+        "caedarva_mire",
+        "hazhalm_testing_grounds",
+        "norg",
+        "nyzul_isle",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "rulude_gardens"
+      ],
+      "samples": [],
+      "identity_note": "Related identity: Aphmau. Separate spoken names remain separate assignments."
+    },
+    "naja salaheem": {
+      "name": "Naja Salaheem",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Mithra",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [
+        "mithra"
+      ],
+      "description": "Mercenary-company president.",
+      "direction": "Forceful, brisk and intimidating.",
+      "aliases": [],
+      "sources": [
+        "https://ffx.sakura.ne.jp/ff11/npc.html",
+        "https://ffxiclopedia.fandom.com/wiki/Naja_Salaheem"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "nyzul_isle"
+      ],
+      "samples": []
+    },
+    "abquhbah": {
+      "name": "Abquhbah",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Hume",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Naja's assistant.",
+      "direction": "Anxious, eager to please.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Abquhbah"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate"
+      ],
+      "samples": []
+    },
+    "luzaf": {
+      "name": "Luzaf",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Elvaan",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Ephramadian prince and corsair.",
+      "direction": "Low-key, haunted dignity.",
+      "aliases": [],
+      "sources": [
+        "https://ffx.sakura.ne.jp/ff11/npc.html",
+        "https://ffxiclopedia.fandom.com/wiki/Luzaf"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "arrapago_reef",
+        "caedarva_mire",
+        "hazhalm_testing_grounds",
+        "jade_sepulcher",
+        "navukgo_execution_chamber",
+        "nyzul_isle",
+        "reisenjima",
+        "rulude_gardens"
+      ],
+      "samples": []
+    },
+    "gessho": {
+      "name": "Gessho",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Yagudo",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Yagudo mercenary and Far Eastern agent.",
+      "direction": "Courteous, disciplined and slightly unusual.",
+      "aliases": [],
+      "sources": [
+        "https://ffx.sakura.ne.jp/ff11/npc.html",
+        "https://ffxiclopedia.fandom.com/wiki/Gessho"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "arrapago_reef",
+        "aydeewa_subterrane",
+        "jade_sepulcher",
+        "nashmau",
+        "reisenjima",
+        "talacca_cove"
+      ],
+      "samples": []
+    },
+    "raubahn": {
+      "name": "Raubahn",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Hume",
+      "gender": "Masculine",
+      "preference": "masculine",
+      "presets": [],
+      "description": "Leader of the Immortals.",
+      "direction": "Controlled, austere and threatening.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Raubahn"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "aydeewa_subterrane",
+        "caedarva_mire",
+        "hazhalm_testing_grounds",
+        "ilrusi_atoll",
+        "jade_sepulcher",
+        "mount_zhayolm",
+        "nyzul_isle",
+        "rulude_gardens",
+        "wajaom_woodlands"
+      ],
+      "samples": []
+    },
+    "razfahd": {
+      "name": "Razfahd",
+      "story": "Treasures of Aht Urhgan",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Imperial prince.",
+      "direction": "Authoritative, intense conviction.",
+      "aliases": [],
+      "sources": [
+        "https://ffcompendium.com/h/ff11characters.shtml",
+        "https://ffxiclopedia.fandom.com/wiki/Razfahd"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "aydeewa_subterrane",
+        "caedarva_mire",
+        "hazhalm_testing_grounds",
+        "nyzul_isle",
+        "rulude_gardens",
+        "wajaom_woodlands"
+      ],
+      "samples": []
+    },
+    "lilisette": {
+      "name": "Lilisette",
+      "story": "Wings of the Goddess",
+      "race": "Hume / Elvaan",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [
+        "elvaan"
+      ],
+      "description": "Dancer of mixed Hume and Elvaan heritage.",
+      "direction": "Expressive and spirited; mixed heritage is not a mandatory pitch effect.",
+      "aliases": [],
+      "sources": [
+        "https://na.finalfantasy.com/en/titles/finalfantasy11/",
+        "https://ffxiclopedia.fandom.com/wiki/Lilisette"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "bastok_markets_s",
+        "batallia_downs",
+        "batallia_downs_s",
+        "beaucedine_glacier_s",
+        "castle_zvahl_baileys_s",
+        "chateau_doraguille",
+        "east_ronfaure_s",
+        "grauberg_s",
+        "jugner_forest",
+        "jugner_forest_s",
+        "la_vaule_s",
+        "north_gustaberg_s",
+        "northern_san_doria",
+        "port_san_doria",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "rolanberry_fields",
+        "rolanberry_fields_s",
+        "sauromugue_champaign",
+        "sauromugue_champaign_s",
+        "southern_san_doria",
+        "southern_san_doria_s",
+        "throne_room_s",
+        "upper_jeuno",
+        "vunkerl_inlet_s",
+        "walk_of_echoes",
+        "west_sarutabaruta_s",
+        "windurst_waters",
+        "windurst_waters_s",
+        "xarcabard_s"
+      ],
+      "samples": []
+    },
+    "iroha": {
+      "name": "Iroha",
+      "story": "Rhapsodies of Vana'diel",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Reisen Shrine priestess from the future.",
+      "direction": "Respectful, earnest and emotionally grounded.",
+      "aliases": [],
+      "sources": [
+        "https://finalfantasy.fandom.com/wiki/Iroha",
+        "https://ffxiclopedia.fandom.com/wiki/Iroha"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "aht_urhgan_whitegate",
+        "alzadaal_undersea_ruins",
+        "bastok_markets",
+        "bastok_mines",
+        "empyreal_paradox",
+        "escha_ruaun",
+        "escha_zitah",
+        "hall_of_transference",
+        "konschtat_highlands",
+        "la_theine_plateau",
+        "lower_delkfutts_tower",
+        "misareaux_coast",
+        "norg",
+        "northern_san_doria",
+        "port_bastok",
+        "port_san_doria",
+        "port_windurst",
+        "qufim_island",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "rulude_gardens",
+        "sea_serpent_grotto",
+        "southern_san_doria",
+        "tahrongi_canyon",
+        "temple_of_uggalepih",
+        "upper_jeuno",
+        "windurst_walls",
+        "windurst_waters",
+        "windurst_woods"
+      ],
+      "samples": []
+    },
+    "arciela": {
+      "name": "Arciela",
+      "story": "Seekers of Adoulin",
+      "race": "Hume",
+      "gender": "Feminine",
+      "preference": "feminine",
+      "presets": [],
+      "description": "Princess of Adoulin.",
+      "direction": "Warm but determined.",
+      "aliases": [],
+      "sources": [
+        "https://ffxiclopedia.fandom.com/wiki/Arciela",
+        "https://ffxiclopedia.fandom.com/wiki/Arciela"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "ceizak_battlegrounds",
+        "celennia_memorial_library",
+        "cirdas_caverns",
+        "eastern_adoulin",
+        "foret_de_hennetiel",
+        "kamihr_drifts",
+        "leafallia",
+        "mount_kamihr",
+        "rakaznar_turris",
+        "rala_waterways",
+        "reisenjima",
+        "reisenjima_sanctorium",
+        "western_adoulin",
+        "woh_gates",
+        "yorcia_weald"
+      ],
+      "samples": []
+    },
+    "ingrid": {
+      "name": "Ingrid",
+      "story": "Seekers of Adoulin",
+      "race": "Unknown",
+      "gender": "Unconfirmed",
+      "preference": "unknown",
+      "presets": [],
+      "description": "Exorcist involved in Ygnas's curse.",
+      "direction": "Stern, precise, commanding.",
+      "aliases": [],
+      "sources": [
+        "https://forum.square-enix.com/ffxi/archive/index.php/t-42089.html",
+        "https://ffxiclopedia.fandom.com/wiki/Ingrid"
+      ],
+      "metadata_source": "Existing reviewed NPC associations; special-model/lore suggestions require casting review.",
+      "zones": [
+        "ceizak_battlegrounds",
+        "eastern_adoulin",
+        "western_adoulin"
+      ],
+      "samples": []
+    }
+  }
+}

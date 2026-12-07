@@ -27,8 +27,8 @@ class DialogueTests(unittest.TestCase):
                          'Hmmmm. hmmmm? Hmmmm! Hmm Hmmmm... ha ha ha!')
         self.assertEqual(speech_text('Ohm rhythm Bahman'), 'Ohm rhythm Bahman')
         text = "The master faced many threats--not just that one--and became a hero."
-        self.assertEqual(speech_text(text), "The master faced many threats [xis_dash] not just that one [xis_dash] and became a hero.")
-        self.assertEqual(speech_text('Wait -- please---listen!'), 'Wait [xis_dash] please [xis_dash] listen!')
+        self.assertEqual(speech_text(text), "The master faced many threats, not just that one, and became a hero.")
+        self.assertEqual(speech_text('Wait -- please---listen!'), 'Wait, please, listen!')
         self.assertEqual(speech_text('A well-known hero, yes? Lion!?'), 'A well-known hero, yes? Lion!?')
 
     def test_colors_prompts_and_speaker(self):
@@ -102,6 +102,18 @@ class QueueTests(unittest.TestCase):
         self.backend.release.set()
         eventually(lambda: len(self.backend.started) == 3)
         self.assertEqual(self.backend.started, [('first', 'am_michael'), ('third', 'af_heart'), ('fourth', 'af_heart')])
+
+    def test_skip_preserves_next_lines_in_order(self):
+        self.queue.submit(Dialogue('', 'current'))
+        eventually(lambda: bool(self.backend.started))
+        self.queue.submit(Dialogue('', 'next'))
+        self.queue.submit(Dialogue('', 'last'))
+        self.queue.skip()
+        eventually(lambda: len(self.backend.started) == 2)
+        self.assertEqual(self.backend.cancelled, ['current'])
+        self.backend.release.set()
+        eventually(lambda: len(self.backend.started) == 3)
+        self.assertEqual([x[0] for x in self.backend.started], ['current', 'next', 'last'])
 
     def test_stop_cancels_current_and_clears_waiting(self):
         self.queue.submit(Dialogue('', 'current'))

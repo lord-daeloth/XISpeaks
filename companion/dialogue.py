@@ -34,7 +34,7 @@ def parse_frame(data: bytes) -> Message:
     _, command, identity, mode = parts[:4]
     zone=int(parts[4]) if len(parts)==5 else 0
     if not 0<=zone<=65535:raise ValueError('Invalid zone')
-    if command not in {'speak', 'stop', 'ping'} or not re.fullmatch(r'[\w-]{1,80}', identity):
+    if command not in {'speak', 'stop', 'skip', 'ping'} or not re.fullmatch(r'[\w-]{1,80}', identity):
         raise ValueError('Invalid command or identity')
     mode = int(mode)
     if command == 'speak' and mode not in {142, 150, 151}:

@@ -50,6 +50,8 @@ class PocketBackend:
         self.environment_preset=preset;self.environment_strength=strength
 
     def generate(self, text, voice, cancelled=lambda:False):
+        from service import speech_text
+        text=speech_text(text)
         entry = self.config['voice_catalog'][voice]
         signature = (entry['model'], entry['sound_revision'])
         if signature not in self.states:

@@ -1,4 +1,4 @@
-"""Render previews through the companion's exact Piper tuning path."""
+"""Render previews through the companion's exact Pocket tuning path."""
 from collections import OrderedDict
 import math
 from pathlib import Path

@@ -1,12 +1,12 @@
 addon.name = 'XISpeaks'
 addon.author = 'Daeloth'
-addon.version = '1.0.0-beta.4'
+addon.version = '1.0.0-beta.5'
 addon.desc = 'NPC dialogue speech through a local Pocket 18M companion.'
 
 require('common')
 local socket = require('socket')
 local settings = require('settings')
-local config = settings.load(T{enabled = true, system = false, port = 49152})
+local config = settings.load(T{enabled = true, system = false, port = 49152, skip_key = 0x28, accent_primary = "Cyan", accent_secondary = "Violet"})
 local udp, pending_ping, sequence = nil, nil, 0
 local session = tostring(os.time()) .. '-' .. tostring(math.random(100000, 999999))
 local busy = false
@@ -35,7 +35,7 @@ local function editor()
     if not voice_ui then
         voice_ui = require('voice_ui').new(function(wire)
             if udp then return udp:send(wire) end
-        end, socket.gettime, session)
+        end, socket.gettime, session, function() return config end, function() settings.save() end)
     end
     return voice_ui
 end
@@ -128,6 +128,11 @@ end
 
 local function send(command, mode, message)
     if not udp then return false end
+    -- Speech-only punctuation: Pocket does not interpret Kokoro's pause markers.
+    -- Match two or more hyphens; preserve single hyphens in names and stutters.
+    if command == 'speak' and message then
+        message = message:gsub('%s*%-%-+%s*', ', ')
+    end
     sequence = sequence + 1
     local zone=0
     pcall(function() zone=AshitaCore:GetMemoryManager():GetParty():GetMemberZone(0) or 0 end)
@@ -140,6 +145,30 @@ local function send(command, mode, message)
     local ok = udp:send(frame)
     return ok ~= nil
 end
+
+local skip_held = {}
+ashita.events.register('key_data', 'xispeaks_skip_key', function(e)
+    if not e.down then skip_held[e.key]=nil;return end
+    if skip_held[e.key] then return end
+    skip_held[e.key]=true
+    if e.blocked then return end
+    local ui=editor()
+    if ui.binding_skip then
+        ui.binding_skip=false
+        if e.key~=0x01 then config.skip_key=e.key;settings.save() end
+        e.blocked=true;return
+    end
+    if e.key~=config.skip_key or config.skip_key==0 then return end
+    local typing=false
+    pcall(function()
+        local state=AshitaCore:GetChatManager():IsInputOpen()
+        typing=state==true or state==1 or state==0x11
+    end)
+    local imgui=require('imgui')
+    pcall(function() local state=imgui.GetIO().WantTextInput;typing=typing or state==true or state==1 end)
+    if typing then return end
+    send('skip');e.blocked=true
+end)
 
 settings.register('settings', 'xispeaks_settings', function(updated)
     if updated then config = updated; connect() end
@@ -234,6 +263,8 @@ ashita.events.register('command', 'xispeaks_command', function(e)
         if not config.enabled then send('stop') end
         settings.save()
         report(config.enabled and 'Speech enabled.' or 'Speech disabled.')
+    elseif command == 'skip' then
+        send('skip')
     elseif command == 'stop' then
         send('stop')
     elseif command == 'system' and (args[3] == 'on' or args[3] == 'off') then
@@ -254,6 +285,6 @@ ashita.events.register('command', 'xispeaks_command', function(e)
         config.port = tonumber(args[3]); settings.save(); connect()
         report('Port set to ' .. config.port .. '. Match the companion --port option.')
     else
-        report('/xispeaks voices | on | off | stop | status | test | system on/off | port <1024-65535> | trace on/off/<NPC>')
+        report('/xispeaks voices | on | off | stop | skip | status | test | system on/off | port <1024-65535> | trace on/off/<NPC>')
     end
 end)

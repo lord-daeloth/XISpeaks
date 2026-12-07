@@ -1,9 +1,13 @@
 local imgui = require('imgui')
 local json = require('json')
 local M = {}
+local theme = require('voice_theme')
+local bit = require('bit')
 
-function M.new(send, clock, session)
-    local ui = {visible=false, rows={}, voices={}, total=0, page=0, search='', filter='all',
+function M.new(send, clock, session, appearance, save_appearance)
+    appearance=appearance or function() return {accent_primary="Cyan",accent_secondary="Violet"} end
+    save_appearance=save_appearance or function() end
+    local ui = {visible=true, minimized=true, tab="NPC voices", rows={}, voices={}, total=0, page=0, search='', filter='all',
         page_size=12, voice_page_size=40, voice_info={}, voice_search='', voice_page=0, voice_total=0, voice_loaded=false, voice_next=0,
         selected=nil, draft=nil, pending=nil, next_refresh=0, serial=0,
         contribution=nil, contribution_message='',
@@ -31,7 +35,7 @@ function M.new(send, clock, session)
     end
 
     function ui:open()
-        self.visible = not self.visible
+        if self.minimized then self.minimized=false;self.visible=true else self.visible = not self.visible end
         if self.visible then self.next_refresh = 0 end
     end
 
@@ -79,7 +83,7 @@ function M.new(send, clock, session)
             self.contribution_message=result.contribution_message
         end
         if action == 'review' and query.decision == 'edit' and type(result.npc) == 'table' then
-            self.visible=true; self.selected=result.npc; self.draft=result.npc.voice
+            self.visible=true; self.minimized=false; self.tab="NPC voices"; self.selected=result.npc; self.draft=result.npc.voice
             if not self.voice_loaded then self.voices=result.voices or self.voices end
             self.draft_speed=math.floor((result.npc.base_speed or 1)*100+0.5)
             self.draft_pitch=math.floor((result.npc.base_pitch or 0)*10+0.5)
@@ -186,11 +190,15 @@ function M.new(send, clock, session)
     end
 
     function ui:draw()
+        if not self.visible and not (self.review and self.review_enabled) then return end
+        local colors,vars=theme.push(appearance())
         local review = self.review
-        if review and self.review_enabled and not self.visible then
-            imgui.SetNextWindowSize({410, 150}, ImGuiCond_FirstUseEver)
-            if imgui.Begin('XISpeaks - Review voice', nil, ImGuiWindowFlags_NoFocusOnAppearing or 0) then
-                imgui.Text(review.name .. ' | ' .. tostring(self.review_count) .. ' pending')
+        if review and self.review_enabled then
+            imgui.SetNextWindowSize({470, 220}, ImGuiCond_FirstUseEver)
+            -- NoTitleBar is bit 0; retain it even if the host omits the named constant.
+            if imgui.Begin('XISpeaks - Review voice', {true}, bit.bor(ImGuiWindowFlags_NoFocusOnAppearing or 0, 1)) then
+                theme.heading(review.name)
+                imgui.TextDisabled(tostring(self.review_count) .. ' voices awaiting review')
                 imgui.TextWrapped(review.voice)
                 for i, item in ipairs({{'Play Again','replay'}, {'Reject','reject'}, {'Approve','approve'}, {'Edit voice','edit'}, {'Later','later'}}) do
                     if i > 1 and i ~= 3 then imgui.SameLine() end
@@ -202,11 +210,59 @@ function M.new(send, clock, session)
             end
             imgui.End()
         end
-        if not self.visible then return end
-        imgui.SetNextWindowSize({780, 790}, ImGuiCond_FirstUseEver)
+        if not self.visible then theme.pop(colors,vars);return end
+        if self.minimized then
+            -- Use a boolean pointer for Ashita's Begin overload so flags are honored.
+            imgui.SetNextWindowSize({80,80},ImGuiCond_Always)
+            for _,color in ipairs({ImGuiCol_WindowBg,ImGuiCol_Border,ImGuiCol_Button,ImGuiCol_ButtonHovered,ImGuiCol_ButtonActive}) do
+                imgui.PushStyleColor(color,{0,0,0,0})
+            end
+            imgui.PushStyleVar(ImGuiStyleVar_WindowBorderSize,0)
+            imgui.PushStyleVar(ImGuiStyleVar_WindowPadding,{8,8})
+            if imgui.Begin('XISpeaks##minimized',{true},bit.bor(ImGuiWindowFlags_NoBackground or 128,ImGuiWindowFlags_NoTitleBar or 0,ImGuiWindowFlags_NoResize or 0,ImGuiWindowFlags_NoScrollbar or 0,ImGuiWindowFlags_NoFocusOnAppearing or 0)) then
+                imgui.SetCursorPos({8,8})
+                local icon=require('voice_icon').get()
+                local clicked
+                if icon then clicked=imgui.ImageButton(icon,{64,64},{0,0},{1,1},0,{0,0,0,0},{1,1,1,1})
+                else clicked=imgui.Button('XI',{64,64}) end
+                if clicked then self.minimized=false end
+                if imgui.IsItemHovered() then imgui.SetTooltip('Open XISpeaks. Drag the edge to move.') end
+            end
+            imgui.End();imgui.PopStyleVar(2);imgui.PopStyleColor(5);theme.pop(colors,vars);return
+        end
+        imgui.SetNextWindowSize({840, 820}, ImGuiCond_FirstUseEver)
         local open = {self.visible}
-        if imgui.Begin('XISpeaks - NPC voices', open, ImGuiWindowFlags_NoFocusOnAppearing or 0) then
+        if imgui.Begin('XISpeaks - NPC voices', open, bit.bor(ImGuiWindowFlags_NoFocusOnAppearing or 0,ImGuiWindowFlags_NoTitleBar or 0)) then
+            local hx,hy=imgui.GetCursorPos()
+            local header=type(hx)=="table" and {hx.x or hx[1],hx.y or hx[2]} or {hx,hy}
+            local width=imgui.GetWindowWidth()
+            imgui.SetCursorPos({width-82,header[2]})
+            if imgui.Button('-##minimize',{28,24}) then self.minimized=true end
+            imgui.SameLine()
+            if imgui.Button('X##close',{28,24}) then open[1]=false end
+            imgui.SetCursorPos(header)
+            theme.heading('XISpeaks | '..self.tab)
             imgui.Text('Companion: ' .. self.status)
+            for i,label in ipairs({'NPC voices','Audio settings','Appearance'}) do
+                if i>1 then imgui.SameLine() end
+                if imgui.Selectable(label..'##navigation',self.tab==label,0,{150,28}) then self.tab=label end
+            end
+            imgui.Separator()
+            local effect_names={auto='Automatic by map',inherit='Use map effect',dry='Dry / none',small_room='Small Room',stone_hall='Stone Hall',cave='Cave',ethereal='Ethereal'}
+            if imgui.BeginChild('xispeaks_content',{0,-44},false) then
+            if self.tab=='Appearance' then
+                theme.appearance(appearance(),save_appearance)
+                imgui.TextWrapped('Appearance is saved per character and applies to the voice review window too.')
+            elseif self.tab=='Audio settings' then
+            theme.heading('Playback & NPC types')
+            local key=appearance().skip_key or 0x28
+            imgui.Text('Skip current speech: '..(key==0 and 'Disabled' or key==0x28 and "Apostrophe (')" or ('Key code '..tostring(key))))
+            if imgui.Button(self.binding_skip and 'Press a key (Escape cancels)' or 'Change skip hotkey') then self.binding_skip=true end
+            imgui.SameLine()
+            if imgui.Button('Disable hotkey') then self.binding_skip=false;appearance().skip_key=0;save_appearance() end
+            imgui.SameLine()
+            if imgui.Button('Reset hotkey') then self.binding_skip=false;appearance().skip_key=0x28;save_appearance() end
+            imgui.TextWrapped('Skips the current line and continues the queue. Ignored while typing. You can also bind /xis skip through Ashita.')
             imgui.TextDisabled('Voice submissions are unavailable in this release.')
             if not self.contribution and self.contribution_message ~= '' then
                 imgui.TextWrapped(self.contribution_message)
@@ -245,7 +301,7 @@ function M.new(send, clock, session)
             if imgui.Checkbox('Review unapproved voices', reviewing) and not self.pending and not self.review_unsupported then
                 self:request({action='review_toggle', enabled=reviewing[1]})
             end
-            imgui.TextDisabled('Reviews appear after speech, when this editor is closed. Later skips this conversation.')
+            imgui.TextDisabled('Reviews appear after speech, including while this editor is open. Later skips this conversation.')
             local engines = {rubberband='Rubber Band R3 - Higher quality', librosa='Librosa - Faster'}
             imgui.SetNextItemWidth(300)
             if imgui.BeginCombo('Pitch engine', engines[self.pitch_engine]) then
@@ -298,7 +354,8 @@ function M.new(send, clock, session)
             if imgui.Button('Apply effects') and not self.pending then self:request({action='effects',enabled=self.effects.enabled,strength=self.effects.strength,environment=self.effects.environment}) end
             imgui.TextDisabled('Zone '..tostring(self.zone)..'. Unmapped zones are dry. NPC effects override the map.')
 
-            imgui.Separator()
+            elseif self.tab=='NPC voices' then
+            theme.heading('Find an NPC')
             local search = {self.search}
             imgui.SetNextItemWidth(280)
             local cursor = ImGuiCol_InputTextCursor or ImGuiCol_Text
@@ -342,7 +399,8 @@ function M.new(send, clock, session)
             imgui.Separator()
             local npc = self.selected
             if npc then
-                imgui.Text(npc.name .. ' | Assigned: ' .. npc.voice .. ' (' .. npc.source .. ')')
+                theme.heading(npc.name)
+                imgui.TextWrapped('Assigned: ' .. npc.voice .. ' (' .. npc.source .. ')')
                 imgui.TextDisabled('Review: ' .. (npc.review_status or 'unreviewed'))
                 if npc.review_status == 'unreviewed' and imgui.Button('Approve current voice') and not self.pending then
                     self:request({action='review', key=npc.key, fingerprint=npc.fingerprint, decision='approve'})
@@ -454,9 +512,13 @@ function M.new(send, clock, session)
             else
                 imgui.TextWrapped('Select an NPC above to assign or preview a voice.')
             end
+            end -- selected navigation panel
+            end -- scrolling content
+            imgui.EndChild()
             if self.message ~= '' then imgui.TextWrapped(self.message) end
         end
         imgui.End()
+        theme.pop(colors,vars)
         self.visible = open[1]
     end
     return ui

@@ -11,7 +11,8 @@ import threading
 import time
 import unicodedata
 
-# English voices supported by the pinned RealtimeTTS KokoroEngine.get_voices().
+# Historical identifiers used only for database compatibility without a supplied catalog.
+# Pocket entry points replace this list with the current catalog before opening a registry.
 VOICES = sorted('''af_heart af_alloy af_aoede af_bella af_jessica af_kore af_nicole
 af_nova af_river af_sarah af_sky am_adam am_echo am_eric am_fenrir am_liam
 am_michael am_onyx am_puck am_santa bf_alice bf_emma bf_isabella bf_lily
@@ -212,6 +213,10 @@ class Registry:
         row=self.db.execute('SELECT value FROM metadata WHERE key=?',('npc_effect:'+key,)).fetchone()
         return row[0] if row else 'inherit'
 
+    def npc_volume(self,key):
+        row=self.db.execute('SELECT value FROM metadata WHERE key=?',('npc_volume:'+key,)).fetchone()
+        return float(row[0]) if row else 1.0
+
     def effect_profile(self,name,zone=0,override=None):
         from environment_effects import ZONE_PRESETS,PRESETS as EFFECTS
         with self.lock:
@@ -239,21 +244,23 @@ class Registry:
     def playback(self, name, override=None):
         with self.lock:
             settings = self.globals()
-            voice, speed, pitch = self.default, 1.0, 0.0
+            voice, speed, pitch, volume = self.default, 1.0, 0.0, 1.0
             if override is not None:
                 if isinstance(override, str):
                     voice = override
                 else:
                     voice, speed, pitch = override['voice'], override['speed'], override['pitch']
+                    volume=override.get('volume',1.0)
             elif name:
                 row = self.db.execute('SELECT * FROM npcs WHERE key=?', (name_key(name),)).fetchone()
                 if row:
                     npc = self.public(row)
                     voice, speed, pitch = npc['voice'], npc['speed'], npc['pitch']
+                    volume=npc['volume']
                     if npc['muted']:
                         voice = None
             return dict(voice=voice or None, speed=max(0.5, min(2.0, settings['speed'] * speed)),
-                        pitch=pitch, volume=settings['volume'], pitch_engine=settings['pitch_engine'])
+                        pitch=pitch, volume=settings['volume']*volume, pitch_engine=settings['pitch_engine'])
 
     def voice_for(self, name):
         if not name:
@@ -285,6 +292,8 @@ class Registry:
         presets = {key: bool(result.pop('preset_' + key)) for key in PRESETS}
         result['presets'] = presets
         result['effect'] = self.npc_effect(result['key'])
+        result['volume'] = self.npc_volume(result['key'])
+        if result['volume'] != 1.0:result['tuning_source']='manual'
         result['preset_speed'], result['preset_pitch'] = preset_effects(presets,self.preset_settings())
         pool = self.pool
         if not self.voice_policy and not result['manual_voice'] and any(presets.values()):
@@ -316,6 +325,7 @@ class Registry:
                 result['assignment_error']='No eligible automatic voice. Enable matching voices in the catalog editor or choose a manual override.'
         result = apply_presets(result, presets,self.preset_settings())
         sound = [result['voice'], round(result['speed'], 6), round(result['pitch'], 6)]
+        if result['volume'] != 1.0:sound.append(['npc_volume',result['volume']])
         if self.voice_catalog and result['voice'] in self.voice_catalog:
             entry=self.voice_catalog[result['voice']]
             result['voice_speed']=entry['speed'];result['voice_volume']=entry['volume']
@@ -443,6 +453,9 @@ class Registry:
                 from environment_effects import PRESETS as EFFECTS
                 if value not in ('inherit',*EFFECTS):raise ValueError('Invalid NPC effect')
                 self.db.execute('INSERT OR REPLACE INTO metadata VALUES (?,?)',('npc_effect:'+key,value))
+            elif action == 'volume':
+                value=number(value,0,3,'NPC volume')
+                self.db.execute('INSERT OR REPLACE INTO metadata VALUES (?,?)',('npc_volume:'+key,str(value)))
             elif action == 'profile':
                 if not isinstance(value, dict):
                     raise ValueError('Invalid voice profile')
@@ -453,8 +466,10 @@ class Registry:
                                 (value['voice'], speed, pitch, key))
             elif action == 'reset':
                 self.db.execute('UPDATE npcs SET manual_voice=NULL,manual_speed=NULL,manual_pitch=NULL WHERE key=?', (key,))
+                self.db.execute('DELETE FROM metadata WHERE key=?',('npc_volume:'+key,))
             elif action == 'reset_tuning':
                 self.db.execute('UPDATE npcs SET manual_speed=NULL,manual_pitch=NULL WHERE key=?', (key,))
+                self.db.execute('DELETE FROM metadata WHERE key=?',('npc_volume:'+key,))
             elif action == 'preference':
                 if value not in PREFERENCES:
                     raise ValueError('Invalid voice preference')

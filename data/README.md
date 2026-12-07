@@ -99,3 +99,7 @@ combined coverage is 3,652 confirmed names out of 6,829 named groups.
 unresolved. See the updated [review](wiki_race_review.md). Combined catalog coverage
 is now 3,658 confirmed voice policies. `mixed` race profiles intentionally express
 a shared gendered voice without race presets until zone-aware identity is available.
+
+## Pocket beta 5 release defaults
+
+`pocket-catalog.json` is the curated 250-voice catalog. `release_npc_overrides.json` schema 2 stores portable NPC voice choices, valid approvals, per-NPC volume/effects and NPC-type tuning, without encounter history or global playback settings. Generate it with `scripts/export_release_profiles.py`. Missing voices fall back to automatic; stale approvals are left unapproved. The complete private database snapshot remains under ignored `pocket-runtime/` and is never packaged.

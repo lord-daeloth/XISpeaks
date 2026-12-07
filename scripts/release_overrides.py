@@ -32,7 +32,7 @@ def export_overrides(source, baseline):
     return dict(schema=1, npcs=records)
 
 
-def apply_overrides(registry, document):
+def apply_v1_overrides(registry, document):
     if document.get('schema') != 1 or not isinstance(document.get('npcs'), list):
         raise ValueError('Invalid release NPC overrides')
     seen = set()
@@ -62,3 +62,29 @@ def apply_overrides(registry, document):
             registry.db.execute('UPDATE npcs SET ' + ','.join(f'{field}=?' for field in FIELDS) +
                                 ',last_seen=0,encounters=0 WHERE key=?', (*[item[f] for f in FIELDS], key))
     return len(document['npcs'])
+
+
+def apply_overrides(registry, document):
+    """Apply shipped profiles to a new registry; schema 2 preserves chosen auto voices."""
+    if document.get('schema') == 1:return apply_v1_overrides(registry,document)
+    if document.get('schema') != 2 or not isinstance(document.get('npcs'),list):
+        raise ValueError('Invalid release NPC overrides')
+    from environment_effects import PRESETS as EFFECTS
+    classic=[]
+    for item in document['npcs']:
+        if set(item)!={'name',*FIELDS,'auto_voice','volume','effect'}:raise ValueError('Invalid release NPC profile')
+        if item['auto_voice'] is not None:validate_voice(item['auto_voice'])
+        number(item['volume'],0,3,'NPC volume')
+        if item['effect'] not in ('inherit',*EFFECTS):raise ValueError('Invalid NPC effect')
+        classic.append({key:item[key] for key in ('name',*FIELDS)})
+    for name,values in document.get('type_tuning',{}).items():
+        registry.set_preset_settings(name,*values)
+    apply_v1_overrides(registry,dict(schema=1,npcs=classic))
+    with registry.db:
+        for item in document['npcs']:
+            key=name_key(item['name'])
+            if item['auto_voice'] is not None:
+                registry.db.execute('UPDATE npcs SET auto_voice=? WHERE key=?',(item['auto_voice'],key))
+            for field in ('volume','effect'):
+                registry.db.execute('INSERT OR REPLACE INTO metadata VALUES (?,?)',('npc_'+field+':'+key,str(item[field])))
+    return len(classic)

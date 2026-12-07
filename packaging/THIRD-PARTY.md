@@ -1,4 +1,4 @@
-# XISpeaks beta 4 distribution
+# XISpeaks beta 5 distribution
 
 XISpeaks code is GPL-3.0-or-later. Pocket TTS 4.0.1 by Kyutai is MIT;
 the public English 18M model and tokenizer carry CC BY 4.0, and are distributed
@@ -8,7 +8,7 @@ Tokenizer revision: 08ffc58775e62aad9409511b9591c9af626270f3.
 
 Voice states are generated adaptations of recordings in Kyutai's tts-voices
 collection. The pinned source URL and license for each imported profile are in
-companion/pocket_voices/sources.json and catalog.json. See VOICE-LICENSES.md.
+companion/pocket_voices/catalog.json. See VOICE-LICENSES.md.
 Voice licenses apply separately from the program's GPL license. Expresso and
 EARS profiles are CC BY-NC 4.0; this curated beta pack includes them and is
 not a commercial-use voice pack. Original collection attribution is reproduced

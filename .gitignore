@@ -10,12 +10,6 @@ tools/
 build/
 dist/
 build-release.log
-/contributions/
-/voice_studio/output/
-/piper-development.json
-/piper_trainer/output/
-/piper_voices/
-/piper-runtime/
 
 /voice_editor/output/
 
@@ -23,5 +17,4 @@ build-release.log
 /pocket_voices/
 /pocket-runtime/
 /pocket_studio/output/
-
-/experiments/pocket_tts/output/
+/models/

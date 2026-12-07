@@ -11,7 +11,7 @@ class BetaAddonTests(unittest.TestCase):
         fixture=addon_tests.AddonTests();fixture.setUp();lua=fixture.lua
         lua.execute("handlers.unload(); sent={}; local old=package.loaded.socket.udp; package.loaded.socket.udp=function() local s=old();s.setpeername=function(self,h,p) selected_port=p end;return s end")
         lua.execute((ROOT/'addon/XISpeaks/XISpeaks.lua').read_text())
-        lua.execute("handlers.load(); assert(addon.name=='XISpeaks'); assert(addon.version=='1.0.0-beta.4'); assert(selected_port==49152); local e={command='/xis test'};handlers.command(e);assert(e.blocked);handlers.unload()")
+        lua.execute("handlers.load(); assert(addon.name=='XISpeaks'); assert(addon.version=='1.0.0-beta.5'); assert(selected_port==49152); local e={command='/xis test'};handlers.command(e);assert(e.blocked);handlers.unload()")
 
 class PocketCatalogTests(unittest.TestCase):
     def test_reject_mismatched_state_model_and_escape(self):

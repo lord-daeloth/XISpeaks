@@ -12,11 +12,12 @@ import tkinter as tk
 from tkinter import filedialog,messagebox,ttk
 import winsound
 ROOT=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
-sys.path[:0]=[str(ROOT/'companion'),str(ROOT/'piper_trainer')]
+sys.path[:0]=[str(ROOT/'companion')]
 from pocket_paths import VOICES, MODEL
 from voice_catalog import NPC_TYPES,normalize
 from pocket_catalog import Store,validate,validate_state
 from preview import Renderer
+from sample_text import CALIBRATION_TEXT, DEFAULT_SAMPLE_TEXT, choose_line
 
 GENDER_LABELS={'m':'Masculine (m)','f':'Feminine (f)','a':'Androgynous (a)','u':'Unknown (u)'}
 ACCENT_LABELS={'a':'US / Canada','b':'UK / Ireland','x':'Other / unknown'}
@@ -30,6 +31,7 @@ class Editor:
         root.title('XISpeaks - Pocket Voice Catalog');root.geometry(f'{min(1190,root.winfo_screenwidth()-80)}x{min(860,root.winfo_screenheight()-80)}');root.minsize(960,650)
         self.status=tk.StringVar(value=self.catalog_status('Catalog: '+str(self.store.path)))
         self.stats=tk.StringVar(value='Preview a sample to measure its digital peak level and duration.')
+        self.random_text=tk.BooleanVar(value=True);self.last_line=None
         self.noise_mode=tk.StringVar(value='fixed');self.seed=tk.StringVar(value='42')
         self.search=tk.StringVar();self.gender_filter=tk.StringVar(value='All genders')
         self.accent_filter=tk.StringVar(value='All accent groups')
@@ -121,7 +123,13 @@ class Editor:
         ttk.Label(right,text='dBFS measures the generated digital audio, not your Windows speaker volume.\nRMS helps compare sustained loudness when peak levels are similar.',wraplength=570).pack(anchor='w')
         ttk.Label(right,text='Sample text (previews use your unsaved edits)').pack(anchor='w')
         self.text=tk.Text(right,height=4,wrap='word');self.text.pack(fill='x',pady=5)
-        self.text.insert('1.0','Welcome, adventurer. There is much we have yet to discover beyond these walls.')
+        self.text.insert('1.0',DEFAULT_SAMPLE_TEXT)
+        samples=ttk.Frame(right);samples.pack(fill='x')
+        ttk.Checkbutton(samples,text='Random line each preview (no immediate repeats)',variable=self.random_text).pack(anchor='w')
+        ttk.Button(samples,text='Reset sentence collection',command=lambda:self.set_sample_text(DEFAULT_SAMPLE_TEXT,True)).pack(side='left')
+        ttk.Button(samples,text='Use calibration sentence',command=lambda:self.set_sample_text(CALIBRATION_TEXT,False)).pack(side='left',padx=6)
+        self.audition_line=tk.StringVar(value='Each nonempty line is one audition sample.')
+        ttk.Label(right,textvariable=self.audition_line,wraplength=570).pack(anchor='w',pady=4)
         noise=ttk.LabelFrame(right,text='Preview reference (editor only)',padding=8);noise.pack(fill='x',pady=6)
         ttk.Radiobutton(noise,text='Fixed noise / seed',variable=self.noise_mode,value='fixed').grid(row=0,column=0,sticky='w')
         ttk.Radiobutton(noise,text='Zero noise',variable=self.noise_mode,value='zero').grid(row=0,column=1,sticky='w')
@@ -295,10 +303,21 @@ class Editor:
             except Exception as exc:self.error(exc)
         ttk.Button(frame,text='Import model…',command=import_model).grid(row=4,column=0,pady=10)
         ttk.Button(frame,text='Add to catalog',command=add).grid(row=4,column=1,pady=10)
+    def set_sample_text(self,text,randomize):
+        self.text.delete('1.0','end');self.text.insert('1.0',text)
+        self.random_text.set(randomize);self.last_line=None
+
+    def preview_text(self):
+        text=self.text.get('1.0','end').strip()
+        if self.random_text.get():
+            text=choose_line(text,self.last_line);self.last_line=text
+        self.audition_line.set('Audition line: '+text)
+        return text
+
     def preview(self):
         if self.busy:self.error('Stop the current preview before starting another.');return
         try:
-            entry=self.draft();key=self.selected;text=self.text.get('1.0','end').strip()
+            entry=self.draft();key=self.selected;text=self.preview_text()
             if not 1<=len(text)<=1200:raise ValueError('Enter 1–1200 characters of sample text')
             mode=self.noise_mode.get();seed=int(self.seed.get()) if mode=='fixed' else 42
             if not 0<=seed<=2147483647:raise ValueError('Seed must be between 0 and 2147483647')
