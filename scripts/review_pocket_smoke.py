@@ -3,7 +3,10 @@ import json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-stage=ROOT/'build/pocket-release/XISpeaksPocket'
+import argparse
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--stage',type=Path,default=ROOT/'build/beta5-release/XISpeaks')
+stage=parser.parse_args().stage
 results=json.loads((stage/'companion/pocket-runtime/self-test/results.json').read_text())
 catalog_path=ROOT/'pocket_voices/catalog.json'
 catalog=json.loads(catalog_path.read_text())
